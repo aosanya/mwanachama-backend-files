@@ -53,6 +53,21 @@ version record and every list carry no bytes, so no response can leak them.
   `ErrInvalidKey`.
 - An empty put is stored and read back as zero bytes.
 
+## Deleting a file (ISS-305, TD-7895)
+
+`DELETE /files/{fileID}` (`DeleteFile`, action `files.file.delete`) removes a
+file's record, every version row and every version's bytes, and answers 204.
+
+- The bytes go first, one `ByteStore.Delete` per version. A store failure
+  stops the delete with the record and its versions intact, so the same call
+  is the retry. The version rows and the file row then go in one transaction.
+- A file that is not there is refused by name, `ErrFileGone` ("file already
+  gone", 410). A record that has been deleted leaves nothing behind, so a
+  file that never existed and one deleted a moment ago answer the same way;
+  a caller that only wants the file gone, such as the scheduled expiry of
+  ISS-305, treats it as done. A blank id is `ErrInvalidFile`.
+- Another file, its versions and its bytes are untouched.
+
 ## The caller
 
 `created_by` and `uploaded_by` are bound `from: caller`; a body naming

@@ -26,6 +26,7 @@ type FileManager interface {
 
 	CreateFile(ctx context.Context, in File) (File, error)
 	GetFile(ctx context.Context, fileID string) (File, error)
+	DeleteFile(ctx context.Context, fileID string) (File, error)
 
 	AddVersion(ctx context.Context, in Version) (Version, error)
 	ListVersions(ctx context.Context, fileID string) ([]Version, error)

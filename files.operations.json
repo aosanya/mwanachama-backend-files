@@ -49,6 +49,17 @@
       "args": [{ "from": "path", "as": "fileID", "description": "The file to read." }],
       "returns": [{ "body": true }]
     },
+    "delete_file": {
+      "method": "DELETE",
+      "path": "/files/{fileID}",
+      "call": "DeleteFile",
+      "action": "files.file.delete",
+      "status": 204,
+      "title": "Delete file",
+      "description": "Delete a file: its record, every version and every version's bytes. A file that is not there, including one already deleted, is refused as already gone.",
+      "args": [{ "from": "path", "as": "fileID", "description": "The file to delete." }],
+      "returns": [{ "body": true }]
+    },
     "add_version": {
       "method": "POST",
       "path": "/files/{fileID}/versions",
@@ -87,6 +98,7 @@
   "errors": {
     "ErrFileTooLarge": 413,
     "ErrBytesTooLarge": 413,
+    "ErrFileGone": 410,
     "ErrFolderNotFound": 404,
     "ErrFileNotFound": 404,
     "ErrInvalidFolder": 400,

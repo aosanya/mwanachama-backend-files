@@ -116,3 +116,30 @@ func TestAnUploadWithNoCallerIsUnauthorized(t *testing.T) {
 		t.Fatalf("status = %d, want 401", code)
 	}
 }
+
+func del(t *testing.T, srv *httptest.Server, path string) int {
+	t.Helper()
+	req, _ := http.NewRequest(http.MethodDelete, srv.URL+path, nil)
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+	return res.StatusCode
+}
+
+func TestDeletingAFileAnswers204ThenGoneOnTheSecondCall(t *testing.T) {
+	if routes.Sentinels["ErrFileGone"] != files.ErrFileGone {
+		t.Fatal("ErrFileGone is not mapped")
+	}
+	srv := newServer(t, "actor-1")
+	_, folder := post(t, srv, "/folders", map[string]any{"name": "Papers", "audience": "staff"})
+	_, file := post(t, srv, "/folders/"+folder["id"].(string)+"/files", map[string]any{"name": "a.txt"})
+	path := "/files/" + file["id"].(string)
+	if status := del(t, srv, path); status != http.StatusNoContent {
+		t.Fatalf("first delete = %d, want 204", status)
+	}
+	if status := del(t, srv, path); status != http.StatusGone {
+		t.Fatalf("second delete = %d, want 410", status)
+	}
+}

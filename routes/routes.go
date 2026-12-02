@@ -22,6 +22,7 @@ var Sentinels = map[string]error{
 	"ErrUnreadablePhoto":      files.ErrUnreadablePhoto,
 	"ErrFileTooLarge":         files.ErrFileTooLarge,
 	"ErrBytesTooLarge":        files.ErrBytesTooLarge,
+	"ErrFileGone":             files.ErrFileGone,
 }
 
 var AnonymousActions = []string{}
