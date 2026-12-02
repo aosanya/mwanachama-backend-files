@@ -5,6 +5,7 @@
   "objects": [
     { "role": "folder", "name": "register", "table": "registers", "description": "A register of council papers, published to residents or kept for officers." },
     { "role": "file", "name": "paper", "table": "papers", "description": "A council paper: minutes, a budget, an inspection photo." },
-    { "role": "version", "name": "revision", "table": "revisions", "description": "One issued revision of a paper." }
+    { "role": "version", "name": "revision", "table": "revisions", "description": "One issued revision of a paper." },
+    { "role": "stored_bytes", "name": "paper_bytes", "table": "paper_bytes", "description": "The bytes of one paper." }
   ]
 }

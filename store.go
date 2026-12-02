@@ -8,9 +8,10 @@ import (
 )
 
 const (
-	roleFolder  = "folder"
-	roleFile    = "file"
-	roleVersion = "version"
+	roleFolder      = "folder"
+	roleFile        = "file"
+	roleVersion     = "version"
+	roleStoredBytes = "stored_bytes"
 )
 
 type store = specstore.Store

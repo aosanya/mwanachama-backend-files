@@ -55,6 +55,16 @@
       "indexes": [
         { "name": "file", "description": "A file's history, in order.", "fields": ["file_id", "number"], "unique": true }
       ]
+    },
+    {
+      "role": "stored_bytes",
+      "description": "The bytes of one stored upload, kept apart from every record. Only the database byte store reads or writes this table; no file, version or list ever carries it.",
+      "fields": [
+        { "name": "id", "type": "string", "description": "The storage key the byte store was given. Opaque, minted by the files module.", "primary": true },
+        { "name": "content", "type": "bytes", "description": "The bytes themselves. Empty when an empty upload was stored." },
+        { "name": "size", "type": "int", "description": "The number of bytes held." },
+        { "name": "stored_at", "type": "timestamp", "description": "When these bytes were last put." }
+      ]
     }
   ]
 }

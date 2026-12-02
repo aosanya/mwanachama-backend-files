@@ -12,4 +12,5 @@ var (
 	ErrBytesNotFound  = errors.New("bytes not found")
 	ErrInvalidKey     = errors.New("invalid storage key")
 	ErrFileTooLarge   = errors.New("file is larger than the largest file setting")
+	ErrBytesTooLarge  = errors.New("bytes are larger than the byte store accepts")
 )

@@ -86,6 +86,7 @@
   },
   "errors": {
     "ErrFileTooLarge": 413,
+    "ErrBytesTooLarge": 413,
     "ErrFolderNotFound": 404,
     "ErrFileNotFound": 404,
     "ErrInvalidFolder": 400,

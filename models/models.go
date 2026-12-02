@@ -38,3 +38,10 @@ type Version struct {
 
 	RequireTimeAndPlace bool `json:"require_time_and_place,omitempty" spec:"-"`
 }
+
+type StoredBytes struct {
+	ID       string `json:"id"`
+	Content  []byte `json:"-"`
+	Size     int64  `json:"size"`
+	StoredAt string `json:"stored_at"`
+}

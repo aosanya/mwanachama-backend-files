@@ -34,6 +34,25 @@ test store; it accepts only keys in `[A-Za-z0-9][A-Za-z0-9._-]{0,127}`, so a
 key cannot leave its directory, and writes through a temporary file renamed
 into place. Where production keeps the bytes is on hold (decision 313).
 
+## The database byte store (ISS-305, TD-7889)
+
+`DBStore` satisfies `ByteStore` over a fourth declared object, the role
+`stored_bytes`: a string key (primary), a `bytes` field (bytea on Postgres,
+blob on sqlite), a size and a time. It sits in its own table. A file record, a
+version record and every list carry no bytes, so no response can leak them.
+
+- `NewDBStore(db, spec)` is separate from `NewFileManager`, so a host that
+  keeps bytes on disk needs no `stored_bytes` object in its spec. A host that
+  uses the database store names the role in its domain spec, as the shipped
+  `files.wakala.json` does.
+- A put over `MaxStoredBytes` (5 MiB, owner decision D-83 and D-87) is refused
+  with `ErrBytesTooLarge` (413 on the route table) and stores nothing. Larger
+  photos are shrunk by the host before the put; this module never resizes.
+- A put on an existing key replaces it, as `DiskStore` does. A delete of a key
+  already gone succeeds. A key outside the disk store's pattern is
+  `ErrInvalidKey`.
+- An empty put is stored and read back as zero bytes.
+
 ## The caller
 
 `created_by` and `uploaded_by` are bound `from: caller`; a body naming
